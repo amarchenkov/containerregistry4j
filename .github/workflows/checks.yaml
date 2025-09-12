@@ -22,10 +22,10 @@ jobs:
           cache: maven
 
       - name: Run Checkstyle
-        run: mvn checkstyle:check
+        run: mvn -ntp -B checkstyle:check
 
       - name: Generate Checkstyle report
-        run: mvn checkstyle:checkstyle
+        run: mvn -ntp -B checkstyle:checkstyle
         if: failure()
 
       - name: Upload Checkstyle report
@@ -36,4 +36,4 @@ jobs:
           path: target/reports/
 
       - name: Run unit tests via Maven
-        run: mvn -B test
+        run: mvn -B test -ntp
