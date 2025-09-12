@@ -45,20 +45,4 @@ public interface Image {
 	 */
 	Manifest getManifest();
 
-	/**
-	 * looking it up by "digest"
-	 *
-	 * @param digest the compressed hash
-	 * @return a Layer for interacting with a particular layer
-	 */
-	Layer getLayerByDigest(Hash digest);
-
-	/**
-	 * an analog to LayerByDigest looking up by "diff id"
-	 *
-	 * @param diffId the uncompressed hash
-	 * @return returns a Layer for interacting with a particular layer
-	 */
-	Layer getLayerByDiffId(Hash diffId);
-
 }

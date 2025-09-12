@@ -5,6 +5,7 @@
     <groupId>io.github.amarchenkov</groupId>
     <artifactId>containerregistry4j</artifactId>
     <version>0.0.1-SNAPSHOT</version>
+    <name>ContainerRegistry4J</name>
     <description>Library for working with container registries</description>
 
     <!--  ISSUES  -->

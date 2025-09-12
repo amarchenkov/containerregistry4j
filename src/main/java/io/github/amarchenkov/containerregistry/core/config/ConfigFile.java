@@ -1,12 +1,10 @@
 package io.github.amarchenkov.containerregistry.core.config;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import io.github.amarchenkov.containerregistry.core.Hash;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
-import java.util.*;
 
 @Getter
 @Setter
@@ -47,6 +45,5 @@ public class ConfigFile {
 
 	@JsonProperty("os.features")
 	private String[] osFeatures;
-
 
 }

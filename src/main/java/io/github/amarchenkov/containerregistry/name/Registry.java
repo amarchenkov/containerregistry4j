@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.apache.commons.net.util.SubnetUtils;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
@@ -46,7 +47,7 @@ public class Registry {
 	}
 
 	public String getSchema() {
-		if (this.insecure || isRFC1918() || StringUtils.startsWith(registryName, "localhost:") || registryName.matches(LOCALHOST_REG_EX)
+		if (this.insecure || isRFC1918() || Strings.CS.startsWith(registryName, "localhost:") || registryName.matches(LOCALHOST_REG_EX)
 			|| registryName.matches(LOOPBACK_REG_EX) || registryName.matches(LOOPBACK_IP_V6_REGEX)) {
 			return "http";
 		}
@@ -103,7 +104,7 @@ public class Registry {
 	private static void checkRegistryName(String registryName) {
 		try {
 			final URI uri = URI.create("//" + registryName);
-			if (!StringUtils.equals(uri.getAuthority(), registryName)) {
+			if (!Strings.CS.contains(uri.getAuthority(), registryName)) {
 				throw new BadNameException(MessageFormat.format("Must be valid RFC 3986 URI. Got {0}", uri));
 			}
 		} catch (IllegalArgumentException e) {

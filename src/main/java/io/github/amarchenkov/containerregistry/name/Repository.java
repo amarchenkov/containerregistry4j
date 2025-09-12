@@ -4,6 +4,7 @@ import io.github.amarchenkov.containerregistry.exceptions.BadNameException;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -31,8 +32,8 @@ public class Repository {
 	}
 
 	private static boolean hasImplicitNamespace(String repositoryName, Registry registry) {
-		return !StringUtils.contains(repositoryName, "/")
-			   && StringUtils.equals(registry.getRegistryName(), Options.DEFAULT_REGISTRY);
+		return !Strings.CS.contains(repositoryName, "/")
+			   && Strings.CS.contains(registry.getRegistryName(), Options.DEFAULT_REGISTRY);
 	}
 
 	/**
