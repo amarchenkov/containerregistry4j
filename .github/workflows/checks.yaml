@@ -26,6 +26,7 @@ jobs:
 
       - name: Generate Checkstyle report
         run: mvn checkstyle:checkstyle
+        if: failure()
 
       - name: Upload Checkstyle report
         uses: actions/upload-artifact@v4
