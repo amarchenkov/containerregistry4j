@@ -20,7 +20,7 @@ public class CheckNameUtils {
 	 * @param maxChar      Maximum amount of chars
 	 * @throws BadNameException If checks did not pass
 	 */
-	public static void checkStringElement(@NotNull String element, @NotNull String allowedChars, int minChar, int maxChar) throws BadNameException {
+	public static void checkStringElement(@NotNull String element, @NotNull String allowedChars, int minChar, int maxChar) {
 		int charsCount = StringUtils.length(element);
 		if (charsCount < minChar || charsCount > maxChar) {
 			throw new BadNameException(MessageFormat.format("Must be between {0} and {1} chars in length: {2}", minChar, maxChar, element));

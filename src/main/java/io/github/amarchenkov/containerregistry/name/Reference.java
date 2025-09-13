@@ -26,12 +26,6 @@ public interface Reference {
 	 */
 	String getName();
 
-	/**
-	 * @param scope Scope for reference
-	 * @return scope needed to access this reference
-	 */
-	String getScope(String scope);
-
 	@Contract(pure = true)
 	static @NotNull Reference parse(String value, Options options) {
 //		try {

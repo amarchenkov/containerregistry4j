@@ -55,20 +55,20 @@ public class Options {
 	}
 
 	/**
-	 * @param defaultRegistry default registry that will be used if one is not provided
+	 * @param nonStandardDefaultRegistry default registry that will be used if one is not provided
 	 * @return Options
 	 */
-	public Options withDefaultRegistry(String defaultRegistry) {
-		this.defaultRegistry = defaultRegistry;
+	public Options withDefaultRegistry(String nonStandardDefaultRegistry) {
+		this.defaultRegistry = nonStandardDefaultRegistry;
 		return this;
 	}
 
 	/**
-	 * @param defaultTag default tag that will be used if one is not provided
+	 * @param nonStandardDefaultTag default tag that will be used if one is not provided
 	 * @return Options
 	 */
-	public Options withDefaultTag(String defaultTag) {
-		this.defaultTag = defaultTag;
+	public Options withDefaultTag(String nonStandardDefaultTag) {
+		this.defaultTag = nonStandardDefaultTag;
 		return this;
 	}
 

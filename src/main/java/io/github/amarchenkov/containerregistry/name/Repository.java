@@ -13,12 +13,12 @@ import java.text.MessageFormat;
 /**
  * Docker repository
  */
-@RequiredArgsConstructor(access = AccessLevel.PRIVATE)
-public class Repository {
+@RequiredArgsConstructor(access = AccessLevel.PACKAGE)
+public final class Repository implements Scoped {
+
+	public static final String REGISTRY_REPOSITORY_DELIMITER = "/";
 
 	private static final String DEFAULT_NAMESPACE = "library";
-
-	private static final String REGISTRY_REPOSITORY_DELIMITER = "/";
 
 	private static final String REPOSITORY_NAME_ALLOWED_CHARS = "abcdefghijklmnopqrstuvwxyz0123456789_-./";
 
@@ -26,7 +26,6 @@ public class Repository {
 
 	private final String repositoryName;
 
-	// TODO action as enum
 	public String getScope(String action) {
 		return MessageFormat.format("repository:{0}:{1}", getName(), action);
 	}
@@ -58,14 +57,20 @@ public class Repository {
 		return getShortName();
 	}
 
-	// TODO: implement
-	public Tag asTag(String identifier) {
-		return new Tag();
+	/**
+	 * @param identifier Tag name
+	 * @return a Tag with  current repository
+	 */
+	public Tag addTag(String identifier) {
+		return new Tag(this, identifier);
 	}
 
-	// TODO: implement
-	public Digest asDigest(String identifier) {
-		return Digest.of("");
+	/**
+	 * @param identifier Checksum digest
+	 * @return a Digest with current repository
+	 */
+	public Digest addDigest(String identifier) {
+		return new Digest(this, identifier);
 	}
 
 	@Override
@@ -88,7 +93,7 @@ public class Repository {
 		String repo = reference;
 
 		String[] parts = reference.split(REGISTRY_REPOSITORY_DELIMITER, 2);
-		if (parts.length == 2 && (StringUtils.contains(parts[0], ".") || StringUtils.contains(parts[0], ":"))) {
+		if (parts.length == 2 && (Strings.CS.contains(parts[0], ".") || Strings.CS.contains(parts[0], ":"))) {
 			registryName = parts[0];
 			repo = parts[1];
 		}

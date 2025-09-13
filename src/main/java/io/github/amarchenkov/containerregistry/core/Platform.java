@@ -9,7 +9,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.*;
 
 /**
- * Target os/arch for an image
+ * Target os/arch for an image.
  */
 @Getter
 @Setter

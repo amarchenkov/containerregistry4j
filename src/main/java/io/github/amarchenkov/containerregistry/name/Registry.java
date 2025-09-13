@@ -22,7 +22,7 @@ import java.util.Set;
  */
 @Slf4j
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
-public class Registry {
+public final class Registry {
 
 	private static final String LOCALHOST_REG_EX = ".*\\.local(?:host)?(?::\\d{1,5})?$";
 
@@ -41,9 +41,8 @@ public class Registry {
 
 	private final boolean insecure;
 
-	public Repository asRepository(Set<String> repo) {
-		//		return Repository.of(this, StringUtils.join(repo, "/"));
-		return null;
+	public Repository addRepository(Set<String> repo) {
+		return new Repository(this, String.join("/", repo));
 	}
 
 	public String getSchema() {
