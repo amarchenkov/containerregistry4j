@@ -11,11 +11,10 @@ import org.apache.commons.net.util.SubnetUtils;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
-import java.net.InetAddress;
-import java.net.URI;
-import java.net.UnknownHostException;
+import java.net.*;
 import java.text.MessageFormat;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 /**
  * Docker registry name in a structured form
@@ -24,11 +23,11 @@ import java.util.Set;
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public final class Registry {
 
-	private static final String LOCALHOST_REG_EX = ".*\\.local(?:host)?(?::\\d{1,5})?$";
+	private static final Pattern LOCALHOST_REG_EX = Pattern.compile(".*\\.local(?:host)?(?::\\d{1,5})?$");
 
-	private static final String LOOPBACK_REG_EX = "127\\.0\\.0\\.1";
+	private static final Pattern LOOPBACK_REG_EX = Pattern.compile("127\\.0\\.0\\.1");
 
-	private static final String LOOPBACK_IP_V6_REGEX = "::1";
+	private static final Pattern LOOPBACK_IP_V6_REGEX = Pattern.compile("::1");
 
 	private static final SubnetUtils[] CIDR = {
 			new SubnetUtils("10.0.0.0/8"),
@@ -41,13 +40,15 @@ public final class Registry {
 
 	private final boolean insecure;
 
-	public Repository addRepository(Set<String> repo) {
+	@Contract("_ -> new")
+	public @NotNull Repository addRepository(Set<String> repo) {
 		return new Repository(this, String.join("/", repo));
 	}
 
-	public String getSchema() {
-		if (this.insecure || isRFC1918() || Strings.CS.startsWith(registryName, "localhost:") || registryName.matches(LOCALHOST_REG_EX)
-			|| registryName.matches(LOOPBACK_REG_EX) || registryName.matches(LOOPBACK_IP_V6_REGEX)) {
+	public @NotNull String getSchema() {
+		if (this.insecure || isRFC1918() || Strings.CS.startsWith(registryName, "localhost:")
+			|| LOCALHOST_REG_EX.matcher(registryName).find() || LOOPBACK_REG_EX.matcher(registryName).find()
+			|| LOOPBACK_IP_V6_REGEX.matcher(registryName).find()) {
 			return "http";
 		}
 		return "https";
@@ -59,6 +60,10 @@ public final class Registry {
 		try {
 			InetAddress ip = InetAddress.getByName(ipStr);
 			log.debug("IP address: {}", ip);
+			if (!Strings.CS.equals(ip.getHostAddress(), ipStr)) {
+				log.debug("Got a valid hostname {} but it is not an IP address", ip.getHostName());
+				return false;
+			}
 		} catch (UnknownHostException e) {
 			log.info("Invalid IP address - {}", ipStr);
 			return false;
@@ -72,7 +77,8 @@ public final class Registry {
 		return false;
 	}
 
-	public String getScope() {
+	@Contract(pure = true)
+	public @NotNull String getScope() {
 		return "registry:catalog:*";
 	}
 
