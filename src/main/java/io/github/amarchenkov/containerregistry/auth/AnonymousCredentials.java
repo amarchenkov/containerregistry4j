@@ -1,7 +1,19 @@
 package io.github.amarchenkov.containerregistry.auth;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 /**
- *
+ * Anonymous acces auth data
  */
-public class AnonymousCredentials {
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+public class AnonymousCredentials implements Credentials {
+
+	public static final Credentials DEFAULT = new AnonymousCredentials();
+
+	@Override
+	public AuthInfo getAuthenticationInfo() {
+		return new AuthInfo();
+	}
+
 }

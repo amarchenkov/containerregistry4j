@@ -14,7 +14,7 @@ import java.util.regex.Pattern;
 
 @Slf4j
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
-public class Digest implements Reference {
+public final class Digest implements Reference {
 
 	private static final Pattern SHA256_DIGEST_PATTERN = Pattern.compile("[a-f0-9]{64}");
 

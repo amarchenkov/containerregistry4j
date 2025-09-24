@@ -22,7 +22,7 @@ import java.util.Arrays;
 @JsonSerialize(using = Tag.TagJsonSerializer.class)
 @JsonDeserialize(using = Tag.TagJsonDeserializer.class)
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
-public class Tag implements Reference, Scoped {
+public final class Tag implements Reference, Scoped {
 
 	private static final String TAG_DELIMITER = ":";
 
@@ -87,21 +87,21 @@ public class Tag implements Reference, Scoped {
 		return new Tag(repo, tag, name);
 	}
 
-	static class TagJsonSerializer extends JsonSerializer<Hash> {
+	static class TagJsonSerializer extends JsonSerializer<Tag> {
 
 		@Override
-		public void serialize(@NotNull Hash hash, @NotNull JsonGenerator jsonGenerator,
+		public void serialize(@NotNull Tag tag, @NotNull JsonGenerator jsonGenerator,
 							  SerializerProvider serializerProvider) throws IOException {
-			jsonGenerator.writeString(hash.toString());
+			jsonGenerator.writeString(tag.original);
 		}
 
 	}
 
-	static class TagJsonDeserializer extends JsonDeserializer<Hash> {
+	static class TagJsonDeserializer extends JsonDeserializer<Tag> {
 
 		@Override
-		public Hash deserialize(@NotNull JsonParser jsonParser, DeserializationContext deserializationContext) throws IOException {
-			return Hash.parse(jsonParser.getValueAsString());
+		public Tag deserialize(@NotNull JsonParser jsonParser, DeserializationContext deserializationContext) throws IOException {
+			return Tag.of(jsonParser.getValueAsString(), new Options());
 		}
 
 	}

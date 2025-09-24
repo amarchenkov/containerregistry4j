@@ -1,15 +1,18 @@
 package io.github.amarchenkov.containerregistry.name;
 
 import io.github.amarchenkov.containerregistry.exceptions.BadNameException;
+import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
-
-import java.text.MessageFormat;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Interface that consumers use when they can take either a tag or a digest
  */
 public interface Reference {
+
+	Logger log = LoggerFactory.getLogger(Reference.class);
 
 	/**
 	 * @return Repository context of the reference
@@ -28,18 +31,17 @@ public interface Reference {
 
 	@Contract(pure = true)
 	static @NotNull Reference parse(String value, Options options) {
-//		try {
-//			if t, err :=NewTag(s, opts...);
-//			err == nil {
-//				return t,nil
-//			}
-//		} catch (BadNameException e) {
-//			if d, err :=NewDigest(s, opts...);
-//			err == nil {
-//				return d,nil
-//			}
-//		}
-		throw new BadNameException(MessageFormat.format("Could not parse reference: {0}", value));
+		try {
+			return Tag.of(value, options);
+		} catch (BadNameException e) {
+			log.warn("Image tag parsing failed", e);
+			try {
+				return Digest.of(value, options);
+			} catch (BadNameException e1) {
+				log.warn("Image digest parsing failed", e1);
+				throw new BadNameException("Could not parse reference: " + value);
+			}
+		}
 	}
 
 }

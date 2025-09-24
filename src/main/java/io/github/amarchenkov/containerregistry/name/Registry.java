@@ -93,11 +93,11 @@ public final class Registry {
 			throw new BadNameException("Strict validation requires the registry to be explicitly defined");
 		}
 
-		checkRegistryName(name);
-
 		if (StringUtils.isBlank(name)) {
 			name = Options.DEFAULT_REGISTRY;
 		}
+
+		checkRegistryName(name);
 
 		if (Options.DEFAULT_REGISTRY_ALIAS.equals(name)) {
 			name = Options.DEFAULT_REGISTRY;
