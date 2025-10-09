@@ -64,7 +64,9 @@ class TarballImage implements Image {
 
 	@Override
 	public boolean equals(Object o) {
-		if (!(o instanceof TarballImage that)) return false;
+		if (!(o instanceof TarballImage that)) {
+			return false;
+		}
 		return Objects.equals(imageId, that.imageId) && Objects.equals(digest, that.digest);
 	}
 

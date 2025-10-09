@@ -15,7 +15,7 @@ import java.io.IOException;
  *
  */
 @RequiredArgsConstructor
-public class GetImageDigestCommand {
+public final class GetImageDigestCommand {
 
 	private static final String DIGEST_HEADER = "Docker-Content-Digest";
 

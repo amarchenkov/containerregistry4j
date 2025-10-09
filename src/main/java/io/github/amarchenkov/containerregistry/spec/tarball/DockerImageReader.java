@@ -47,16 +47,16 @@ public final class DockerImageReader {
 	public Image readImageFromPath(@NotNull Path tarballImagePath, @Nullable Tag tag) {
 		if (Files.exists(tarballImagePath) && !Files.isDirectory(tarballImagePath)) {
 			try {
-				final Path extractedArchivePath = TarExtractor.extractToFolder(tarballImagePath, Files.createTempDirectory(TMP_DIR_PREFIX));
+				final Path extractedPath = TarExtractor.extractToFolder(tarballImagePath, Files.createTempDirectory(TMP_DIR_PREFIX));
 
-				final Descriptor imageDescriptor = parseDescriptor(Files.readAllBytes(extractedArchivePath.resolve(MANIFEST_FILE_NAME)), tag);
+				final Descriptor imageDescriptor = parseDescriptor(Files.readAllBytes(extractedPath.resolve(MANIFEST_FILE_NAME)), tag);
 
 				final String configFileName = imageDescriptor.getConfig();
-				byte[] rawConfigFile = Files.readAllBytes(extractedArchivePath.resolve(configFileName));
+				byte[] rawConfigFile = Files.readAllBytes(extractedPath.resolve(configFileName));
 				final ConfigFile configFile = mapper.readValue(rawConfigFile, ConfigFile.class);
 				final Hash imageId = Hash.parse(Strings.CI.replaceOnce(configFileName, "blobs/sha256/", "sha256:"));
 
-				final TarballLayer[] layers = getLayers(configFile, imageDescriptor, extractedArchivePath);
+				final TarballLayer[] layers = getLayers(configFile, imageDescriptor, extractedPath);
 
 				final Manifest manifest = createManifest(layers, rawConfigFile.length, imageId);
 				byte[] rawManifest = mapper.writeValueAsBytes(manifest);
@@ -73,10 +73,13 @@ public final class DockerImageReader {
 				throw new ImageReadException(MessageFormat.format("Failed to read image from {0} archive", tarballImagePath), e);
 			}
 		}
-		throw new ImageReadException(MessageFormat.format("{0}: invalid path to tarball image file. Must exist and be a file.", tarballImagePath));
+		throw new ImageReadException(
+				MessageFormat.format("{0}: invalid path to tarball image file. Must exist and be a file.", tarballImagePath)
+		);
 	}
 
-	private TarballLayer @NotNull [] getLayers(@NotNull ConfigFile configFile, @NotNull Descriptor imageDescriptor, @NotNull Path extractedArchivePath) {
+	private TarballLayer @NotNull [] getLayers(@NotNull ConfigFile configFile, @NotNull Descriptor imageDescriptor,
+											   @NotNull Path extractedArchivePath) {
 		if (configFile.getRootFS() != null) {
 			Hash[] diffIDs = configFile.getRootFS().getDiffIDs();
 			TarballLayer[] layers = new TarballLayer[diffIDs.length];

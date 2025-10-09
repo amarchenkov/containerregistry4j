@@ -9,7 +9,7 @@ import java.util.Date;
 
 @Getter
 @Setter
-public class ConfigFile {
+public final class ConfigFile {
 
 	@JsonProperty("architecture")
 	private String architecture;

@@ -5,7 +5,6 @@ import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.*;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import io.github.amarchenkov.containerregistry.core.Hash;
 import io.github.amarchenkov.containerregistry.exceptions.BadNameException;
 import lombok.AccessLevel;
 import lombok.Getter;

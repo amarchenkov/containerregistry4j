@@ -1,7 +1,6 @@
 package io.github.amarchenkov.containerregistry.name;
 
 import io.github.amarchenkov.containerregistry.exceptions.BadNameException;
-import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
@@ -12,7 +11,7 @@ import org.slf4j.LoggerFactory;
  */
 public interface Reference {
 
-	Logger log = LoggerFactory.getLogger(Reference.class);
+	Logger LOG = LoggerFactory.getLogger(Reference.class);
 
 	/**
 	 * @return Repository context of the reference
@@ -34,11 +33,11 @@ public interface Reference {
 		try {
 			return Tag.of(value, options);
 		} catch (BadNameException e) {
-			log.warn("Image tag parsing failed", e);
+			LOG.warn("Image tag parsing failed", e);
 			try {
 				return Digest.of(value, options);
 			} catch (BadNameException e1) {
-				log.warn("Image digest parsing failed", e1);
+				LOG.warn("Image digest parsing failed", e1);
 				throw new BadNameException("Could not parse reference: " + value);
 			}
 		}

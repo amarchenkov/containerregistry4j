@@ -96,7 +96,9 @@ public final class Hash {
 
 	@Override
 	public boolean equals(Object o) {
-		if (!(o instanceof Hash hash)) return false;
+		if (!(o instanceof Hash hash)) {
+			return false;
+		}
 		return Objects.equals(algorithm, hash.algorithm) && Objects.equals(hex, hash.hex);
 	}
 
