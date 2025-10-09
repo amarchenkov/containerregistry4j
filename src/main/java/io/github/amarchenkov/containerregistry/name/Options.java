@@ -5,6 +5,8 @@ import lombok.Getter;
 @Getter
 public class Options {
 
+	public static final Options DEFAULT = new Options();
+
 	public static final String DEFAULT_REGISTRY = "index.docker.io";
 
 	public static final String DEFAULT_REGISTRY_ALIAS = "docker.io";

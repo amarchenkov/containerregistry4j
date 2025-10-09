@@ -18,6 +18,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.security.MessageDigest;
 import java.text.MessageFormat;
+import java.util.Objects;
 import java.util.regex.Pattern;
 
 /**
@@ -41,7 +42,7 @@ public final class Hash {
 		if (parts.length != 2) {
 			throw new IllegalArgumentException(MessageFormat.format("Wrong format of input. Cannot parse hash {0}", unquoted));
 		}
-		if (!HEX_PATTERN.matcher(parts[1]).matches()) {
+		if (!HEX_PATTERN.matcher(parts[1]).find()) {
 			throw new IllegalArgumentException(MessageFormat.format("Found non-hex character in hash {0}", parts[1]));
 		}
 		final MessageDigest digest = DigestUtils.getDigest(parts[0]);
@@ -91,6 +92,17 @@ public final class Hash {
 			return Hash.parse(jsonParser.getValueAsString());
 		}
 
+	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (!(o instanceof Hash hash)) return false;
+		return Objects.equals(algorithm, hash.algorithm) && Objects.equals(hex, hash.hex);
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(algorithm, hex);
 	}
 
 }

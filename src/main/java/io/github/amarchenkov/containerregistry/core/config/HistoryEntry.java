@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.time.LocalDateTime;
+import java.util.Date;
 
 /**
  * Entry of a list recording how this container image was built
@@ -17,7 +17,7 @@ public class HistoryEntry {
 	private String author;
 
 	@JsonProperty("created")
-	private LocalDateTime created;
+	private Date created;
 
 	@JsonProperty("created_by")
 	private String createdBy;

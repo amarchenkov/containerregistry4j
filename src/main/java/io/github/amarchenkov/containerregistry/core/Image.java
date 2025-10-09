@@ -28,7 +28,7 @@ public interface Image {
 	 *
 	 * @return the hash of the image's config file
 	 */
-	Hash getConfigName();
+	Hash getImageId();
 
 	/**
 	 * @return image's config file

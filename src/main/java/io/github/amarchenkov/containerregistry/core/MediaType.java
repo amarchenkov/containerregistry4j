@@ -1,6 +1,8 @@
 package io.github.amarchenkov.containerregistry.core;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import lombok.Getter;
+import org.apache.commons.lang3.Strings;
 
 import java.util.stream.Stream;
 
@@ -34,6 +36,21 @@ public enum MediaType {
 
 	MediaType(String value) {
 		this.value = value;
+	}
+
+	@JsonCreator
+	public static MediaType fromString(String mediaTypeString) {
+		if (mediaTypeString == null) {
+			return null;
+		}
+
+		for (MediaType mediaType : MediaType.values()) {
+			if (Strings.CS.equals(mediaType.value, mediaTypeString)) {
+				return mediaType;
+			}
+		}
+
+		throw new IllegalArgumentException("Unknown media type: " + mediaTypeString);
 	}
 
 	public boolean isDistribute() {

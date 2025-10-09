@@ -1,5 +1,8 @@
 package io.github.amarchenkov.containerregistry.core;
 
+import org.apache.commons.compress.archivers.ArchiveEntry;
+import org.apache.commons.compress.archivers.ArchiveInputStream;
+
 import java.io.InputStream;
 
 public interface Layer {
@@ -8,6 +11,11 @@ public interface Layer {
 	 * @return Digest returns the Hash of the compressed layer
 	 */
 	Hash getDigest();
+
+	/**
+	 * @return Command of docker file that creates this layer
+	 */
+	String getCommand();
 
 	/**
 	 * @return DiffID returns the Hash of the uncompressed layer
@@ -34,7 +42,7 @@ public interface Layer {
 		/**
 		 * @return Data stream for the uncompressed layer contents
 		 */
-		InputStream getUncompressed();
+		ArchiveInputStream<ArchiveEntry> getUncompressed();
 
 	}
 

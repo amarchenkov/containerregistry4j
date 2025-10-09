@@ -1,4 +1,4 @@
 package io.github.amarchenkov.containerregistry.spec.remote;
 
-public class Pusher {
+public class ImagePusher {
 }

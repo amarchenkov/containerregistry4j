@@ -2,12 +2,13 @@ package io.github.amarchenkov.containerregistry.spec.tarball;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.github.amarchenkov.containerregistry.core.Hash;
+import io.github.amarchenkov.containerregistry.core.MediaType;
 import io.github.amarchenkov.containerregistry.name.Tag;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 /**
  * Describes descriptor element from <code>manifest.json</code> list file.
@@ -34,5 +35,33 @@ public class Descriptor {
 	 */
 	@JsonProperty("Layers")
 	private List<String> layers = new ArrayList<>();
+
+	@JsonProperty("LayerSources")
+	private Map<String, LayerSource> layerSources = new HashMap<>();
+
+	/**
+	 *
+	 */
+	@Getter
+	@Setter
+	@JsonIgnoreProperties(ignoreUnknown = true)
+	public static class LayerSource {
+
+		/**
+		 *
+		 */
+		private MediaType mediaType;
+
+		/**
+		 *
+		 */
+		private long size;
+
+		/**
+		 *
+		 */
+		private Hash digest;
+
+	}
 
 }

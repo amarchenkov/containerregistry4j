@@ -1,5 +1,7 @@
 package io.github.amarchenkov.containerregistry.core.manifest;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.github.amarchenkov.containerregistry.core.MediaType;
 import lombok.Getter;
@@ -10,6 +12,8 @@ import java.util.Map;
 
 @Getter
 @Setter
+@JsonIgnoreProperties(ignoreUnknown = true)
+@JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class Manifest {
 
 	@JsonProperty("schemaVersion")
@@ -19,10 +23,10 @@ public class Manifest {
 	private MediaType mediaType;
 
 	@JsonProperty("config")
-	private Object config;
+	private Descriptor config;
 
 	@JsonProperty("layers")
-	private List<Object> layers;
+	private List<Descriptor> layers;
 
 	@JsonProperty("annotations")
 	private Map<String, String> annotations;

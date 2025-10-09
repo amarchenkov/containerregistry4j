@@ -4,7 +4,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.time.LocalDateTime;
+import java.util.Arrays;
+import java.util.Date;
 
 @Getter
 @Setter
@@ -20,7 +21,7 @@ public class ConfigFile {
 	private String container;
 
 	@JsonProperty("created")
-	private LocalDateTime created;
+	private Date created;
 
 	@JsonProperty("docker_version")
 	private String dockerVersion;
@@ -45,5 +46,11 @@ public class ConfigFile {
 
 	@JsonProperty("os.features")
 	private String[] osFeatures;
+
+	public HistoryEntry[] getHistoryOfNotEmptyLayers() {
+		return Arrays.stream(history)
+				.filter(e -> !e.isEmptyLayer())
+				.toArray(HistoryEntry[]::new);
+	}
 
 }
