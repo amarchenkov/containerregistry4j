@@ -1,6 +1,7 @@
 package io.github.amarchenkov.containerregistry.name;
 
 import io.github.amarchenkov.containerregistry.exceptions.BadNameException;
+import io.github.amarchenkov.containerregistry.exceptions.InvalidReferenceException;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
@@ -38,7 +39,7 @@ public interface Reference {
 				return Digest.of(value, options);
 			} catch (BadNameException e1) {
 				LOG.warn("Image digest parsing failed", e1);
-				throw new BadNameException("Could not parse reference: " + value);
+				throw new InvalidReferenceException("Could not parse reference: " + value, e);
 			}
 		}
 	}

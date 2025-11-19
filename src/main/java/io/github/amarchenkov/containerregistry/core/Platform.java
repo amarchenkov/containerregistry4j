@@ -3,6 +3,7 @@ package io.github.amarchenkov.containerregistry.core;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
 import lombok.Setter;
+import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.NotNull;
 
@@ -14,6 +15,8 @@ import java.util.*;
 @Getter
 @Setter
 public final class Platform {
+
+	public static final Platform LINUX_AMD64 = Platform.parse("linux/amd64");
 
 	@JsonProperty("architecture")
 	private String architecture;
@@ -61,6 +64,7 @@ public final class Platform {
 		if (parts.length > 3) {
 			throw new IllegalArgumentException("Too many slashes in platform spec");
 		}
+		platform.setOsFeatures(new String[0]);
 		return platform;
 	}
 
@@ -86,11 +90,11 @@ public final class Platform {
 		return "".equals(target) || StringUtils.equals(target, actual);
 	}
 
-	private boolean satisfiesList(String @NotNull [] target, String[] actual) {
-		if (target.length == 0) {
+	private boolean satisfiesList(String[] target, String[] actual) {
+		if (target == null || target.length == 0) {
 			return true;
 		}
-		final Set<String> set = new HashSet<>(Arrays.asList(actual));
+		final Set<String> set = new HashSet<>(Arrays.asList(ArrayUtils.nullToEmpty(actual)));
 		return Arrays.stream(target).allMatch(set::contains);
 	}
 

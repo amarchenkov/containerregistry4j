@@ -2,6 +2,7 @@ package io.github.amarchenkov.containerregistry.name;
 
 import io.github.amarchenkov.containerregistry.exceptions.BadNameException;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
@@ -22,12 +23,13 @@ public final class Repository implements Scoped {
 
 	private static final String REPOSITORY_NAME_ALLOWED_CHARS = "abcdefghijklmnopqrstuvwxyz0123456789_-./";
 
+	@Getter
 	private final Registry registry;
 
 	private final String repositoryName;
 
 	public String getScope(String action) {
-		return MessageFormat.format("repository:{0}:{1}", getName(), action);
+		return MessageFormat.format("repository:{0}:{1}", getShortName(), action);
 	}
 
 	private static boolean hasImplicitNamespace(String repositoryName, Registry registry) {
