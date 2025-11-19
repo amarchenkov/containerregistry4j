@@ -48,7 +48,7 @@ class RepositoryTest {
 	void shouldReturnScope() {
 		Repository repository = Repository.of("ubuntu", new Options());
 
-		assertEquals("repository:index.docker.io/library/ubuntu:pull", repository.getScope("pull"));
+		assertEquals("repository:library/ubuntu:pull", repository.getScope("pull"));
 	}
 
 }
