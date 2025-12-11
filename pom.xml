@@ -4,9 +4,10 @@
 
     <groupId>io.github.amarchenkov</groupId>
     <artifactId>containerregistry4j</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.0.1</version>
     <name>ContainerRegistry4J</name>
     <description>Library for working with container registries</description>
+    <url>https://github.com/amarchenkov/containerregistry4j</url>
 
     <!--  ISSUES  -->
     <issueManagement>
@@ -25,7 +26,6 @@
         <license>
             <name>The Apache License, Version 2.0</name>
             <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
-            <distribution>repo</distribution>
         </license>
     </licenses>
 
@@ -35,6 +35,7 @@
             <id>amarchenkov</id>
             <name>Andrei Marchenkov</name>
             <email>andrej.marchenkov@gmail.com</email>
+            <organizationUrl>https://github.com/amarchenkov</organizationUrl>
         </developer>
     </developers>
 
