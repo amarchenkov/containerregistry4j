@@ -34,4 +34,7 @@ jobs:
           gpg-passphrase: GPG_PASSPHRASE
 
       - name: Sign and deploy
+        env:
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_TOKEN: ${{ secrets.CENTRAL_TOKEN }}
         run: mvn deploy -P release -B -ntp -DskipTests
