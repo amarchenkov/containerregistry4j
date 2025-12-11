@@ -1,8 +1,32 @@
 name: Publish artifact
 
 on:
+  workflow_dispatch:
   push:
     tags:
       - '*'
 
 jobs:
+  maven-central:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+        name: Checkout source code
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+          server-id: central
+          server-username: CENTRAL_USERNAME
+          server-password: CENTRAL_TOKEN
+
+          # Configure GPG key for signing artifacts
+          gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+          gpg-passphrase: ${{ secrets.GPG_PASSPHRASE }}
+
+      - name: Sign and deploy
+        run: mvn deploy -P release -B -ntp -DskipTests
