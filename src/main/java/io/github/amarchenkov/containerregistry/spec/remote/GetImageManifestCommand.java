@@ -25,7 +25,7 @@ import java.io.IOException;
 import java.text.MessageFormat;
 
 /**
- *
+ * Command to obtain image manifest
  */
 @Slf4j
 @RequiredArgsConstructor
@@ -36,10 +36,6 @@ public final class GetImageManifestCommand {
 	private final HttpClient client;
 
 	private final ObjectMapper mapper;
-
-	public Manifest retrieveManifest(@NotNull Reference reference, @NotNull RegistryToken token, @NotNull Hash imageDigest) {
-		return retrieveManifest(reference, token, imageDigest, Platform.LINUX_AMD64);
-	}
 
 	public Manifest retrieveManifest(@NotNull Reference reference, @NotNull RegistryToken token,
 									 @NotNull Hash imageDigest, @NotNull Platform targetPlatform) {

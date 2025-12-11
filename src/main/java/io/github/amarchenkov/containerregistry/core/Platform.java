@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.SystemUtils;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
@@ -35,6 +36,16 @@ public final class Platform {
 
 	@JsonProperty("features")
 	private String[] features;
+
+	/**
+	 * @return Current server's platform
+	 */
+	public static @NotNull Platform determine() {
+		var platform = new Platform();
+		platform.setOs(SystemUtils.IS_OS_WINDOWS ? "windows" : "linux");
+		platform.setArchitecture(SystemUtils.OS_ARCH);
+		return platform;
+	}
 
 	/**
 	 * Parses a string representing a Platform, if possible
@@ -119,7 +130,10 @@ public final class Platform {
 				Arrays.hashCode(sortClonedArray(features)));
 	}
 
-	private static String @NotNull [] sortClonedArray(String @NotNull [] sourceArray) {
+	private static String @NotNull [] sortClonedArray(String[] sourceArray) {
+		if (sourceArray == null) {
+			return new String[0];
+		}
 		String[] clonedArray = new String[sourceArray.length];
 		System.arraycopy(sourceArray, 0, clonedArray, 0, sourceArray.length);
 		Arrays.sort(clonedArray);

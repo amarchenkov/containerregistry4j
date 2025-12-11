@@ -11,7 +11,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
-public class CheckNameUtils {
+class CheckNameUtils {
 
 	/**
 	 * @param element      String to check

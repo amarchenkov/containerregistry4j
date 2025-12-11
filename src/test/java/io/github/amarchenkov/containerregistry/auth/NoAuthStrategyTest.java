@@ -11,7 +11,7 @@ class NoAuthStrategyTest {
 	@Test
 	@DisplayName("No auth strategy adds no header")
 	void shouldNotAddExtraHeaders() {
-		var strategy = new NoAuthStrategy();
+		var strategy = AuthStrategy.of(null);
 		var request = new HttpGet("URL");
 		strategy.apply(request);
 

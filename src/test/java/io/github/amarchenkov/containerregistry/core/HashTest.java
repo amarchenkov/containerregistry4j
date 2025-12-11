@@ -82,4 +82,22 @@ class HashTest {
 		assertEquals("deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef", parsed.get("test").getHex());
 	}
 
+	@Test
+	@DisplayName("Equality test")
+	void shouldBeEquals() {
+		Hash first = Hash.parse("sha256:deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef");
+		Hash second = Hash.parse("sha256:deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef");
+		Hash third = Hash.parse("sha256:deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeee");
+		Hash four = Hash.parse("sha1:6216f8a75fd5bb3d5f22b6f9958cdede3fc086c2");
+
+		assertEquals(first, second);
+		assertEquals(first.hashCode(), second.hashCode());
+
+		assertNotEquals(first, third);
+		assertNotEquals(four, third);
+		assertNotEquals(first.hashCode(), third.hashCode());
+
+		assertNotEquals(first, "");
+	}
+
 }

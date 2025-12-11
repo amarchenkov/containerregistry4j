@@ -19,7 +19,7 @@ public interface Image {
 	MediaType getMediaType();
 
 	/**
-	 * @return Size returns the size of the manifest.
+	 * @return the size of the manifest.
 	 */
 	long getSize();
 

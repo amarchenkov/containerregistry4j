@@ -29,7 +29,7 @@ public final class GetTokenCommand {
 
 	private static final String REPOSITORY_URL_TEMPLATE = "{0}://{1}/v2/";
 
-	private final HttpClient httpClient;
+	private final HttpClient client;
 
 	private final ObjectMapper mapper;
 
@@ -45,7 +45,7 @@ public final class GetTokenCommand {
 		AuthStrategy.of(authInfo).apply(request);
 
 		try {
-			return httpClient.execute(request, response -> {
+			return client.execute(request, response -> {
 				JsonNode body = mapper.readTree(response.getEntity().getContent());
 				if (body.has("token")) {
 					return new RegistryToken(body.get("token").asText(), body.get("expires_in").asInt(0));
@@ -61,7 +61,7 @@ public final class GetTokenCommand {
 		final String uri = MessageFormat.format(REPOSITORY_URL_TEMPLATE, registry.getSchema(), registry.getRegistryName());
 
 		try {
-			Header wwwAuthenticateHeader = httpClient.execute(ClassicRequestBuilder.get(uri).build(), response -> {
+			Header wwwAuthenticateHeader = client.execute(ClassicRequestBuilder.get(uri).build(), response -> {
 				if (response.getCode() == HttpStatus.SC_UNAUTHORIZED) {
 					return response.getFirstHeader(HttpHeaders.WWW_AUTHENTICATE);
 				}

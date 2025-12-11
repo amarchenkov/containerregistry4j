@@ -25,10 +25,6 @@ public class TokenAuthStrategy implements AuthStrategy {
 
 	@Override
 	public void apply(@NotNull HttpRequest request) {
-		if (StringUtils.isBlank(token)) {
-			log.warn("Attempt to apply token auth with NULL token to request {}", request);
-			return;
-		}
 		final var auth = new BasicHeader(HttpHeaders.AUTHORIZATION, "Bearer " + token);
 		request.addHeader(auth);
 	}
