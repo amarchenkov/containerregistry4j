@@ -168,7 +168,6 @@
                             </execution>
                         </executions>
                         <configuration>
-<!--                            <keyname>${env.GPG_KEY_NAME}</keyname>-->
                             <passphrase>${env.GPG_PASSPHRASE}</passphrase>
                         </configuration>
                     </plugin>
