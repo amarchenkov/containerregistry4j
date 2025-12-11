@@ -18,7 +18,7 @@ It is a Java library that allows you to programmatically interact with Docker an
 2) Gradle
    ```groovy
     dependencies {
-        implementation 'io.github.amarchenkov:containerregistry4j:0.1.1'
+        implementation 'io.github.amarchenkov:containerregistry4j:0.0.1'
     } 
    
 ---
