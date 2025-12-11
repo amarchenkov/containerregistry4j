@@ -22,6 +22,7 @@ jobs:
           CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
           CENTRAL_TOKEN: ${{ secrets.CENTRAL_TOKEN }}
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          ACTIONS_STEP_DEBUG: true
         with:
           java-version: '17'
           distribution: 'temurin'
