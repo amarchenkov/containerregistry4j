@@ -8,6 +8,8 @@ on:
 
 jobs:
   maven-central:
+    env:
+      ACTIONS_STEP_DEBUG: true
     runs-on: ubuntu-latest
 
     steps:
