@@ -27,6 +27,6 @@ jobs:
 
       - uses: anguillanneuf/run-antigravity-cli@master
         with:
-          model: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
+          model: ${{ vars.GEMINI_MODEL || 'gemini-helion' }}
           api-key: ${{ secrets.GEMINI_API_KEY }}
           min-severity: LOW
