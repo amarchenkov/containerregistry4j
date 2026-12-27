@@ -9,6 +9,10 @@ on:
     branches:
       - master
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   review:
     runs-on: ubuntu-latest
@@ -21,9 +25,6 @@ jobs:
         with:
           fetch-depth: 1
 
-      - uses: JetBrains/junie-github-action@v1
+      - uses: anguillanneuf/run-antigravity-cli@v1
         with:
-          google_api_key: ${{ secrets.GEMINI_API_KEY }}
-#          junie_api_key: ${{ secrets.JUNIE_API_KEY }}
-          use_single_comment: true
-          prompt: "/review"
+          api-key: ${{ secrets.GEMINI_API_KEY }}
