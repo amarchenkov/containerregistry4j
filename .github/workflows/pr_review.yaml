@@ -28,3 +28,4 @@ jobs:
       - uses: anguillanneuf/run-antigravity-cli@master
         with:
           api-key: ${{ secrets.GEMINI_API_KEY }}
+          min-severity: LOW
