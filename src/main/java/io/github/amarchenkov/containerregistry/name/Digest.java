@@ -4,7 +4,6 @@ import io.github.amarchenkov.containerregistry.exceptions.BadNameException;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
 import org.jetbrains.annotations.NotNull;
@@ -12,7 +11,6 @@ import org.jetbrains.annotations.NotNull;
 import java.text.MessageFormat;
 import java.util.regex.Pattern;
 
-@Slf4j
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public final class Digest implements Reference {
 

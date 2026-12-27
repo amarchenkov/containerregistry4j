@@ -14,6 +14,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 class HashTest {
 
@@ -57,8 +58,8 @@ class HashTest {
 	@Test
 	@DisplayName("Hash of a bad input")
 	void shouldNotHashInputStream() throws IOException {
-		try (InputStream inputStream = Mockito.mock(InputStream.class)) {
-			Mockito.when(inputStream.read(Mockito.any(byte[].class), Mockito.anyInt(), Mockito.anyInt())).thenThrow(IOException.class);
+		try (InputStream inputStream = mock(InputStream.class)) {
+			when(inputStream.read(any(byte[].class), anyInt(), anyInt())).thenThrow(IOException.class);
 			assertThrows(HashingFailedException.class, () -> Hash.sha256(inputStream));
 		}
 	}
@@ -97,7 +98,7 @@ class HashTest {
 		assertNotEquals(four, third);
 		assertNotEquals(first.hashCode(), third.hashCode());
 
-		assertNotEquals(first, "");
+		assertNotEquals("", first.toString());
 	}
 
 }

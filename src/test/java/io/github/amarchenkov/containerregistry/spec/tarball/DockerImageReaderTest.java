@@ -1,17 +1,18 @@
 package io.github.amarchenkov.containerregistry.spec.tarball;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import io.github.amarchenkov.containerregistry.core.*;
-import io.github.amarchenkov.containerregistry.core.config.ConfigFile;
-import io.github.amarchenkov.containerregistry.core.manifest.Manifest;
+import io.github.amarchenkov.containerregistry.core.Image;
+import io.github.amarchenkov.containerregistry.core.MediaType;
 import io.github.amarchenkov.containerregistry.name.Options;
 import io.github.amarchenkov.containerregistry.name.Tag;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 import java.net.URISyntaxException;
 import java.nio.file.Path;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 /**
  *
